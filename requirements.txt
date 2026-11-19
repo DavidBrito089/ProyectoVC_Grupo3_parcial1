@@ -1,0 +1,9 @@
+numpy>=1.24
+opencv-python>=4.8
+matplotlib>=3.7
+pandas>=2.0
+pillow>=10.0
+jupyter
+nbformat
+nbconvert
+requests>=2.28

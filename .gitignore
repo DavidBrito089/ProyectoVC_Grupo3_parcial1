@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.zip
+material_curso/
+Indicaciones Proyecto*.pdf
+
+# Herramientas internas (no forman parte de la entrega)
+scripts/build_notebook.py
+scripts/build_presentation.py
+scripts/make_slide_figures.py
+results/slides/
+presentacion/assets/
