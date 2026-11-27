@@ -1,0 +1,13 @@
+metodo,caso,grupo,clase,archivo,ganancia_std,AMBE,frac_saturados
+A. Estiramiento min-max,peor,sobreexpuesta,Rain,rain125.jpg,1.0,0.0,0.010916666666666667
+A. Estiramiento min-max,típico,sobreexpuesta,Shine,shine87.jpg,1.1483690824914146,11.472487467175938,0.0008156282326728734
+A. Estiramiento min-max,mejor,poco_contraste,Rain,rain50.jpg,1.7121075239881656,9.3853759765625,1.3563368055555555e-05
+B. Estiramiento percentil 2%,peor,subexpuesta,Sunrise,sunrise322.jpg,1.067311638027047,3.8750205243281712,0.059684746319303816
+B. Estiramiento percentil 2%,típico,sobreexpuesta,Shine,shine47.jpg,1.9980391651295997,51.54596671444497,0.047499601847427936
+B. Estiramiento percentil 2%,mejor,poco_contraste,Rain,rain50.jpg,3.244999402087459,5.967522515190964,0.042900933159722224
+C. Gamma adaptativa,peor,poco_contraste,Rain,rain50.jpg,0.918980409245152,46.15137396918402,0.0
+C. Gamma adaptativa,típico,subexpuesta,Sunrise,sunrise305.jpg,1.1501360152752325,59.74735997296613,0.0037171580636985724
+C. Gamma adaptativa,mejor,sobreexpuesta,Shine,shine226.jpg,1.9855046122679878,64.20335044306543,0.006307617661329452
+D. Sigmoide α=0.8,peor,subexpuesta,Sunrise,sunrise322.jpg,1.1053897045351693,3.8545782934705244,0.1285096601171255
+D. Sigmoide α=0.8,típico,poco_contraste,Rain,rain158.jpg,2.0997992241806194,44.31014728791956,0.020655714488032856
+D. Sigmoide α=0.8,mejor,poco_contraste,Rain,rain50.jpg,3.283448903393926,6.900295681423614,0.021952311197916668

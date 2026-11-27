@@ -1,0 +1,26 @@
+Reto,Técnica,Métrica principal,Métrica secundaria
+1. Gris,NumPy float32 vs cv2.cvtColor,MAE=0.0000,7.0x más lento
+1. Gris,NumPy punto fijo vs cv2.cvtColor,MAE=0.0000,13.7x más lento
+2. Contraste,A. Estiramiento min-max (subexpuesta),ganancia σ=1.09,saturados=0.6%
+2. Contraste,B. Estiramiento percentil 2% (subexpuesta),ganancia σ=1.54,saturados=12.3%
+2. Contraste,C. Gamma adaptativa (subexpuesta),ganancia σ=1.14,saturados=0.6%
+2. Contraste,D. Sigmoide α=0.8 (subexpuesta),ganancia σ=1.55,saturados=13.7%
+2. Contraste,A. Estiramiento min-max (sobreexpuesta),ganancia σ=1.22,saturados=1.1%
+2. Contraste,B. Estiramiento percentil 2% (sobreexpuesta),ganancia σ=1.58,saturados=6.6%
+2. Contraste,C. Gamma adaptativa (sobreexpuesta),ganancia σ=1.39,saturados=1.3%
+2. Contraste,D. Sigmoide α=0.8 (sobreexpuesta),ganancia σ=1.63,saturados=6.0%
+2. Contraste,A. Estiramiento min-max (poco_contraste),ganancia σ=1.42,saturados=0.0%
+2. Contraste,B. Estiramiento percentil 2% (poco_contraste),ganancia σ=2.59,saturados=5.1%
+2. Contraste,C. Gamma adaptativa (poco_contraste),ganancia σ=0.99,saturados=0.0%
+2. Contraste,D. Sigmoide α=0.8 (poco_contraste),ganancia σ=2.62,saturados=3.0%
+3. Ecualización,equalizeHist,ganancia σ=1.55,AMBE=27.2
+3. Ecualización,"CLAHE (2, 8x8)",ganancia σ=1.09,AMBE=9.2
+4. Binarización,Manual valle (clase),F1 bordes=0.471,manchas=282
+4. Binarización,Manual valle (imagen),F1 bordes=0.491,manchas=269
+4. Binarización,Manual óptimo (barrido),F1 bordes=0.550,manchas=299
+4. Binarización,Manual global T=127,F1 bordes=0.535,manchas=289
+4. Binarización,Otsu,F1 bordes=0.557,manchas=313
+4. Binarización,Triángulo,F1 bordes=0.446,manchas=200
+4. Binarización,Gauss 5x5 + Otsu,F1 bordes=0.499,manchas=53
+4. Binarización,CLAHE + Otsu,F1 bordes=0.553,manchas=482
+4. Binarización,Adaptativo Gaussiano,F1 bordes=0.506,manchas=757
