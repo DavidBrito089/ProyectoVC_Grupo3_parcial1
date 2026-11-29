@@ -7,8 +7,7 @@ ecualización adaptativa CLAHE (Contrast Limited Adaptive Histogram Equalization
 Ecualización (diapositivas "Modificación del histograma"):
     H(i) = sum_{k<=i} h(k)                         (histograma acumulado, CDF)
     i'   = round( (H(i) - H_min) / (N*M - H_min) * L_max )
-donde H_min es el acumulado del primer nivel presente; así el nivel más oscuro
-presente se lleva a 0 y el más claro a 255 (es la misma convención de OpenCV).
+donde H_min es el acumulado del primer nivel presente; así el nivel más oscuro presente se lleva a 0 y el más claro a 255. La tabla LUT asigna a cada nivel su valor ecualizado; si la imagen es constante, se devuelve una copia para evitar dividir entre cero.
 """
 import cv2
 import numpy as np
