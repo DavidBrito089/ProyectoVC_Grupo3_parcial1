@@ -137,3 +137,21 @@ La gamma adaptativa es la mejor opción para problemas de **exposición** (satur
 6. ITU-R BT.601-7 (2011). Studio encoding parameters of digital television.
 7. OpenCV 4.x documentation: Color conversions, Image Thresholding, Histogram Equalization.
 8. Morillo, P. *Imagen Digital: Operaciones píxel a píxel*. Material de clase, Visión por Computador, UPS.
+
+
+## Instalación y lectura de resultados
+
+El proyecto necesita Python y pip. Las dependencias de `requirements.txt` incluyen NumPy para operaciones numéricas, OpenCV para procesamiento de imágenes, Matplotlib para gráficas, pandas para tablas, Pillow para metadatos, Jupyter/nbformat/nbconvert para el notebook y requests para descargar el dataset. Instálalas desde la raíz del proyecto con `pip install -r requirements.txt`.
+
+El subconjunto de 280 imágenes ya está incluido. Abre el notebook `notebooks/Proyecto_VC_Parcial1.ipynb` y ejecuta sus celdas en orden, o consulta su versión HTML sin ejecutarlo. La [guía de ejecución](docs/guia_ejecucion.md) explica el entorno virtual y los comandos completos. **El script de preparación reemplaza la carpeta `data/weather_subset/`; respalda tus archivos antes de reconstruirla.**
+
+Las tablas están en `results/tables/` y las figuras en `results/figures/`. Para interpretar las métricas:
+
+- **Ganancia de desviación estándar (σ):** cociente entre el contraste RMS de salida y el original; un valor mayor que 1 indica mayor dispersión de intensidades, pero no garantiza mejor calidad visual.
+- **AMBE:** diferencia absoluta entre los brillos medios de salida y entrada; un valor pequeño indica menor cambio del brillo medio.
+- **Entropía:** resume la distribución de intensidades y no mide por sí sola la calidad visual.
+- **F1 de bordes:** combina precisión y cobertura comparando el contorno de la máscara con bordes de Canny, con tolerancia de 3 píxeles. Es una medida indirecta, no una comparación con máscaras anotadas.
+- **Manchas pequeñas:** componentes blancas y negras menores al 0,05 % del área de la imagen; indican fragmentación según este criterio.
+- **Separabilidad η:** proporción de varianza entre clases respecto a la varianza total para un umbral global; una separación estadística alta no asegura que las regiones correspondan a objetos reales.
+
+En los resultados guardados, Otsu alcanza un F1 de bordes promedio de 0,557 y alrededor de 313 manchas; Gauss + Otsu reduce las manchas a unas 53 y obtiene un F1 de 0,499. La elección depende de si se priorizan los bordes o una menor fragmentación. La comparación principal de contraste se realiza en 30 imágenes seleccionadas; las comparaciones de ecualización y binarización usan las 280.
