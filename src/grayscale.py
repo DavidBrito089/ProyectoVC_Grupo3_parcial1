@@ -47,7 +47,7 @@ def rgb_to_gray_float(rgb: np.ndarray) -> np.ndarray:
 
 
 def rgb_to_gray_fixed(rgb: np.ndarray) -> np.ndarray:
-    """Misma fórmula en enteros: (9798R + 19235G + 3735B + 2^14) >> 15."""
+    """Convierte RGB con pesos enteros Q15; uint32 evita desbordamientos y 2^14 permite redondear antes de dividir por 2^15."""
     y = rgb.astype(np.uint32) @ _W_FIXED          # suma ponderada entera
     y = (y + (1 << (_SHIFT - 1))) >> _SHIFT       # +0.5 (redondeo) y división por 2^15
     return y.astype(np.uint8)
