@@ -15,7 +15,7 @@ no supervisadas:
   * eta = sigma_B^2 / sigma_T^2  -> separabilidad de las dos clases (0..1).
   * Preservación de contornos: se compara el borde de la máscara binaria con los
     bordes estimados con Canny (referencia, no anotaciones reales) con una tolerancia de +-3 px
-    (precisión, exhaustividad/recall y F1).
+    (precisión: proporción del contorno próximo a la referencia; recall: proporción de la referencia próxima al contorno; F1: media armónica de ambas). La tolerancia admite pequeñas diferencias de posición.
   * Fragmentación: nº de "manchas" pequeñas (componentes conexas < 0.05% del área),
     que indican ruido / sobre-segmentación.
 """
