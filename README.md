@@ -4,7 +4,7 @@
 
 **Grupo 3:** Karla Méndez, Mario Salazar, Alejandro Coronel, Martin Martínez, Santiago Brito · **Docente:** MSc. Paulina Morillo
 
-Aplicamos técnicas de preprocesamiento de imágenes con Python y OpenCV. Cada técnica se implementa **desde cero con NumPy** y se compara con la **función optimizada de OpenCV**. Todo se evalúa sobre 280 imágenes reales del *Multi-class Weather Dataset*.
+El proyecto aplica técnicas de preprocesamiento de imágenes con Python y OpenCV. Las implementaciones propias con NumPy se comparan con funciones de OpenCV sobre un conjunto de 280 fotografías del *Multi-class Weather Dataset*.
 
 | Reto | Implementación propia | Librería | Resultado principal |
 |---|---|---|---|
@@ -46,10 +46,10 @@ ProyectoVPC/
 ```bash
 pip install -r requirements.txt
 
-# 1) Dataset: descarga el zip público de Kaggle y arma el subconjunto (semilla 42)
+# 1) Opcional: descarga de Kaggle y reconstrucción del subconjunto (semilla 42)
 python scripts/prepare_dataset.py            # o: --zip ruta/al/archivo.zip
 
-# 2) Ejecuta el pipeline completo (genera results/figures y results/tables)
+# 2) Ejecución del pipeline completo (genera results/figures y results/tables)
 jupyter nbconvert --to notebook --execute --inplace notebooks/Proyecto_VC_Parcial1.ipynb
 jupyter nbconvert --to html notebooks/Proyecto_VC_Parcial1.ipynb
 ```
@@ -62,7 +62,7 @@ El notebook tarda unos 2 minutos en un portátil. Probado con Python 3.10, OpenC
 
 ## Dataset: análisis exploratorio
 
-**¿De qué se trata?** El *Multi-class Weather Dataset (MWD)* contiene fotografías de exteriores para reconocer automáticamente el clima. Tiene **4 clases**: *Cloudy*, *Rain*, *Shine* y *Sunrise*. El original tiene 1 125 imágenes (300 / 215 / 253 / 357). Usamos un subconjunto balanceado de **70 imágenes por clase (280 en total)**, tomado al azar con semilla 42. Antes del muestreo se descartaron 4 imágenes que no tenían 3 canales.
+**¿De qué se trata?** El *Multi-class Weather Dataset (MWD)* contiene fotografías de exteriores para reconocer automáticamente el clima. Tiene **4 clases**: *Cloudy*, *Rain*, *Shine* y *Sunrise*. El original tiene 1 125 imágenes (300 / 215 / 253 / 357). Se utilizó un subconjunto balanceado de **70 imágenes por clase (280 en total)**, tomado al azar con semilla 42. Antes del muestreo se descartaron 4 imágenes que no tenían 3 canales.
 
 **¿Cómo se obtuvieron?** Lo publicó G. Ajayi (University of South Africa) en Mendeley Data en 2018 (doi:10.17632/4drtyfjtfy.1). Las imágenes se **recopilaron de Internet** y se etiquetaron manualmente, así que vienen de cámaras, resoluciones y niveles de compresión muy distintos. La versión de Kaggle ([pratik2901/multiclass-weather-dataset](https://www.kaggle.com/datasets/pratik2901/multiclass-weather-dataset)) solo reorganiza las carpetas. Licencia: CC BY 4.0.
 
@@ -82,7 +82,7 @@ El notebook tarda unos 2 minutos en un portátil. Probado con Python 3.10, OpenC
 ## Resultados por reto
 
 ### Reto 1: Escala de grises
-- La versión **punto fijo Q15** `(9798R + 19235G + 3735B + 2¹⁴) >> 15` coincide bit a bit con `cv2.cvtColor` en las 280 imágenes. Probamos Q14, Q15 y Q16, y solo Q15 coincide: es la aritmética que usa OpenCV 4.x.
+- La versión **punto fijo Q15** `(9798R + 19235G + 3735B + 2¹⁴) >> 15` coincide bit a bit con `cv2.cvtColor` en las 280 imágenes. Se probaron Q14, Q15 y Q16; en este conjunto solo Q15 coincidió con OpenCV.
 - La versión `float32` difiere como máximo en 1 nivel de gris (MAE ≈ 0.00001), por cómo se redondean los pesos.
 - Tiempos (mediana): NumPy es ≈ 7× (float) y ≈ 14× (fijo) más lento que OpenCV, y ≈ 1 800× más rápido que un bucle Python.
 - Si se aplica `COLOR_RGB2GRAY` sobre una imagen BGR, el MAE llega a 14–16 niveles en *Shine* y *Sunrise*.
@@ -98,7 +98,7 @@ La gamma adaptativa es la mejor opción para problemas de **exposición** (satur
 
 ### Reto 3: Ecualización
 - La ecualización propia coincide con `equalizeHist` en 279/280 imágenes.
-- CLAHE se ajustó con una búsqueda en rejilla de 15 combinaciones (clip × tiles). Elegimos **clip 2, 8×8**.
+- CLAHE se ajustó con una búsqueda en rejilla de 15 combinaciones (clip × tiles). Se eligió **clip 2, 8×8**.
 - `equalizeHist` da ganancia σ 1.43–1.76, pero AMBE 22–38 y −0.18 bits de entropía. En las zonas claras de *Cloudy* y *Sunrise* reduce el detalle.
 - CLAHE da detalle ×1.66–1.86 en zonas oscuras y ×1.43–1.57 en claras, con AMBE 7–11 y +0.1–0.35 bits de entropía. *Rain* es la clase más beneficiada.
 
@@ -116,7 +116,7 @@ La gamma adaptativa es la mejor opción para problemas de **exposición** (satur
 | Adaptativo Gaussiano | 0.506 | 757 | — |
 
 - El Otsu propio coincide con `cv2.THRESH_OTSU` en 280/280 imágenes.
-- Otsu supera al umbral por valle de clase en el **70 %** de las imágenes y empata (50 %) con el mejor umbral fijo encontrado por barrido, sin necesitar ningún ajuste.
+- Otsu supera al umbral por valle de clase en el **70 %** de las imágenes y supera al mejor umbral fijo encontrado por barrido en aproximadamente la mitad de las imágenes, sin necesitar ningún ajuste.
 - Conserva bien el contorno cielo/horizonte en *Sunrise* y *Shine*. Falla en degradados (*Cloudy*), con iluminación no uniforme y con objetos pequeños (el sol).
 - **Métricas:** no hay máscaras de referencia, así que se usan métricas no supervisadas. El *F1 de bordes* compara el contorno binario con los bordes de Canny (±3 px). Las *manchas* son componentes conexas menores al 0.05 % del área. **η** = σ²_B/σ²_T.
 
@@ -141,9 +141,9 @@ La gamma adaptativa es la mejor opción para problemas de **exposición** (satur
 
 ## Instalación y lectura de resultados
 
-El proyecto necesita Python y pip. Las dependencias de `requirements.txt` incluyen NumPy para operaciones numéricas, OpenCV para procesamiento de imágenes, Matplotlib para gráficas, pandas para tablas, Pillow para metadatos, Jupyter/nbformat/nbconvert para el notebook y requests para descargar el dataset. Instálalas desde la raíz del proyecto con `pip install -r requirements.txt`.
+El proyecto necesita Python y pip. Las dependencias de `requirements.txt` incluyen NumPy para operaciones numéricas, OpenCV para procesamiento de imágenes, Matplotlib para gráficas, pandas para tablas, Pillow para metadatos, Jupyter/nbformat/nbconvert para el notebook y requests para descargar el dataset. Las dependencias se instalan desde la raíz del proyecto con `pip install -r requirements.txt`.
 
-El subconjunto de 280 imágenes ya está incluido. Abre el notebook `notebooks/Proyecto_VC_Parcial1.ipynb` y ejecuta sus celdas en orden, o consulta su versión HTML sin ejecutarlo. La [guía de ejecución](docs/guia_ejecucion.md) explica el entorno virtual y los comandos completos. **El script de preparación reemplaza la carpeta `data/weather_subset/`; respalda tus archivos antes de reconstruirla.**
+El subconjunto de 280 imágenes ya está incluido. El notebook `notebooks/Proyecto_VC_Parcial1.ipynb` puede ejecutarse en orden; también se puede consultar su versión HTML sin ejecutarlo. La [guía de ejecución](docs/guia_ejecucion.md) explica el entorno virtual y los comandos completos. **El script de preparación reemplaza la carpeta `data/weather_subset/`; se recomienda respaldar los archivos añadidos antes de reconstruirla.**
 
 Las tablas están en `results/tables/` y las figuras en `results/figures/`. Para interpretar las métricas:
 
