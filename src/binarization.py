@@ -47,7 +47,7 @@ def histogram_valley(hist: np.ndarray, min_dist: int = 40, k: int = 9) -> int:
 
 
 def otsu_threshold_own(gray: np.ndarray):
-    """Otsu desde cero. Devuelve (t*, curva sigma_B^2(t), eta = sigma_B^2 / sigma_T^2)."""
+    """Otsu divide los niveles en dos clases para cada umbral y escoge el que maximiza su varianza entre clases. Devuelve el umbral, la curva de varianza y eta, la proporción respecto a la varianza total."""
     hist = np.bincount(gray.ravel(), minlength=256).astype(np.float64)
     p = hist / hist.sum()                       # p_i = f_i / N
     i = np.arange(256)
