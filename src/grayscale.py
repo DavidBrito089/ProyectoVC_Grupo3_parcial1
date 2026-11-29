@@ -65,7 +65,7 @@ def compare(a: np.ndarray, b: np.ndarray) -> dict:
 
 
 def time_function(fn, img, repeats: int = 5) -> float:
-    """Tiempo medio (ms) de `repeats` ejecuciones de fn(img)."""
+    """Ejecuta primero un calentamiento y luego mide varias ejecuciones con perf_counter. Divide el tiempo transcurrido entre las repeticiones y lo convierte a milisegundos; el promedio reduce variaciones entre mediciones."""
     fn(img)  # calentamiento (evita contar asignaciones de memoria iniciales)
     t0 = time.perf_counter()
     for _ in range(repeats):
