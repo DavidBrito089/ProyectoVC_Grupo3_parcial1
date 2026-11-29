@@ -46,7 +46,7 @@ def clahe_color(rgb: np.ndarray, clip: float = 2.0, tiles: int = 8) -> np.ndarra
 def zone_detail(orig: np.ndarray, out: np.ndarray, low: int = 60, high: int = 195, k: int = 7) -> dict:
     """Mide el detalle local (desviación estándar en una ventana k x k) dentro de las
     zonas oscuras (orig < low) y claras (orig > high) de la imagen ORIGINAL, antes y
-    después del procesamiento. Un cociente > 1 indica que se recuperó detalle."""
+    después del procesamiento. Un cociente > 1 indica mayor variación local, que también puede incluir ruido."""
     def local_std(img):
         f = img.astype(np.float32)
         mu = cv2.blur(f, (k, k))
