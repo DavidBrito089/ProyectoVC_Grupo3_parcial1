@@ -44,7 +44,7 @@ def read_rgb(path: str) -> np.ndarray:
 
 
 def file_metadata(path: str) -> dict:
-    """Metadatos de un archivo: formato, modo de color, bits, dimensiones y peso."""
+    """Lee formato, modo y dimensiones con Pillow; estima la profundidad multiplicando los bits por canal por el número de bandas y obtiene el peso del archivo."""
     with Image.open(path) as im:
         mode = im.mode
         fmt = im.format
