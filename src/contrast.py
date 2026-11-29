@@ -46,7 +46,7 @@ def entropy(gray: np.ndarray) -> float:
 
 
 def image_stats(gray: np.ndarray) -> dict:
-    """Estadísticos usados para diagnosticar exposición y contraste."""
+    """La media resume el brillo y la desviación estándar su dispersión. El rango entre los percentiles 2 y 98 reduce la influencia de extremos; las fracciones oscuras y claras ayudan a describir la exposición."""
     p2, p98 = np.percentile(gray, [2, 98])
     return {
         "media": float(gray.mean()),                 # brillo
