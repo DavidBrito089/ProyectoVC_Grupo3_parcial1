@@ -14,7 +14,7 @@ Como el dataset no tiene máscaras de segmentación (ground truth), se usan mét
 no supervisadas:
   * eta = sigma_B^2 / sigma_T^2  -> separabilidad de las dos clases (0..1).
   * Preservación de contornos: se compara el borde de la máscara binaria con los
-    bordes reales de la imagen (Canny) con una tolerancia de +-3 px
+    bordes estimados con Canny (referencia, no anotaciones reales) con una tolerancia de +-3 px
     (precisión, exhaustividad/recall y F1).
   * Fragmentación: nº de "manchas" pequeñas (componentes conexas < 0.05% del área),
     que indican ruido / sobre-segmentación.
@@ -113,7 +113,7 @@ _K3 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
 
 
 def reference_edges(gray: np.ndarray) -> np.ndarray:
-    """Bordes 'reales' de la imagen: Canny sobre la imagen suavizada, con umbrales
+    """Bordes de referencia estimados: Canny sobre la imagen suavizada, con umbrales
     calculados a partir de la mediana (regla habitual 0.66*med, 1.33*med)."""
     g = cv2.GaussianBlur(gray, (5, 5), 0)
     med = float(np.median(g))
