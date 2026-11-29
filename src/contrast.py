@@ -11,7 +11,7 @@ Algoritmos:
      - a = percentil p, b = percentil 100-p  (estiramiento con recorte o "clipping")
   2. Estiramiento por tramos (piecewise stretching) con pendientes alpha, beta, gamma.
   3. Corrección gamma / función potencia  v = L (u/L)^g  (g<1 aclara, g>1 oscurece)
-     con selección automática de g para llevar la media a gris medio.
+     con selección automática de g según la media; el resultado no garantiza una media exacta.
   4. Función logarítmica  v = L ln(1+u) / ln(1+L)
   5. Función sigmoide (seno)  f(x) = L/2 [1 + sin(a*pi*(x/L - 1/2)) / sin(a*pi/2)]
 
